@@ -1,0 +1,6 @@
+VARYING vec3 normal;
+void MAIN()
+{
+    normal=NORMAL;
+    POSITION = MODELVIEWPROJECTION_MATRIX * vec4(VERTEX, 1.0);
+}

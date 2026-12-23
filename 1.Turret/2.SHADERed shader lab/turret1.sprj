@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<project version="2">
+	<pipeline>
+		<pass name="Sobel" type="shader" active="true" patchverts="1">
+			<shader type="vs" path="shaders\SobelVS.glsl" entry="main" />
+			<shader type="ps" path="shaders\SobelPS.glsl" entry="main" />
+			<inputlayout>
+				<item value="Position" semantic="POSITION" />
+				<item value="Normal" semantic="NORMAL" />
+				<item value="Texcoord" semantic="TEXCOORD0" />
+			</inputlayout>
+			<rendertexture />
+			<items>
+				<item name="Fullscreen" type="geometry">
+					<type>ScreenQuadNDC</type>
+					<width>1</width>
+					<height>1</height>
+					<depth>1</depth>
+					<topology>TriangleList</topology>
+				</item>
+			</items>
+			<itemvalues />
+			<variables>
+				<variable type="float2" name="uResolution" system="ViewportSize" />
+			</variables>
+			<macros />
+		</pass>
+		<pass name="Main" type="shader" active="true" patchverts="1">
+			<shader type="vs" path="shaders\turret1_MainVS.glsl" entry="main" />
+			<shader type="ps" path="shaders\turret1_MainPS.glsl" entry="main" />
+			<inputlayout>
+				<item value="Position" semantic="POSITION" />
+				<item value="Normal" semantic="NORMAL" />
+				<item value="Texcoord" semantic="TEXCOORD0" />
+			</inputlayout>
+			<rendertexture />
+			<rendertexture name="renderedTexture" />
+			<items>
+				<item name="Turret" type="model">
+					<filepath>C:/Users/usuario/Documents/Programas/SHADERed/turret.obj</filepath>
+					<grouponly>false</grouponly>
+				</item>
+			</items>
+			<itemvalues />
+			<variables>
+				<variable type="float4x4" name="matVP" system="ViewProjection" />
+				<variable type="float4x4" name="matGeo" system="GeometryTransform" />
+			</variables>
+			<macros />
+		</pass>
+	</pipeline>
+	<objects>
+		<object type="rendertexture" name="renderedTexture" format="R32G32B32A32_FLOAT" rsize="1.000000,1.000000" clear="true">
+			<bind slot="0" name="Sobel" />
+		</object>
+	</objects>
+	<cameras />
+	<settings>
+		<entry type="property" name="Main" item="pipe" />
+		<entry type="file" name="Main" shader="vs" />
+		<entry type="file" name="Main" shader="ps" />
+		<entry type="file" name="Sobel" shader="vs" />
+		<entry type="file" name="Sobel" shader="ps" />
+		<entry type="camera" fp="false">
+			<distance>7</distance>
+			<pitch>38</pitch>
+			<yaw>295</yaw>
+			<roll>360</roll>
+		</entry>
+		<entry type="clearcolor" r="0" g="0" b="0" a="0" />
+		<entry type="usealpha" val="false" />
+	</settings>
+	<plugindata />
+</project>
